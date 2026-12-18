@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+ransomware/relatorio_simulacao.json
+keylogger/keylog_demo.txt
+keylogger/email_demo.eml

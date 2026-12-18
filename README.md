@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Simulação Educacional de Ransomware e Keylogger em Python
 
 > ⚠️ **Aviso importante**
@@ -194,3 +195,93 @@ Esta é a parte mais importante do projeto: entender como se proteger.
 Este projeto é de uso exclusivamente educacional.
 
 O autor não se responsabiliza pelo uso indevido do código. Ao utilizar este repositório, você concorda em fazê-lo apenas em ambientes controlados e com autorização.
+=======
+# Simulação Educacional de Ransomware e Keylogger
+
+Projeto didático para demonstrar, de forma segura e local, conceitos citados no desafio da DIO. O repositório contém simulações transparentes: não criptografa arquivos, não monitora teclado e não envia dados pela rede.
+
+## Objetivos
+
+- Registrar como ataques de ransomware e keylogger são descritos em material educacional;
+- Demonstrar artefatos locais sem alterar arquivos originais nem capturar dados reais;
+- Refletir sobre prevenção, detecção e resposta;
+- Compartilhar os estudos como portfólio.
+
+## Estrutura
+
+```text
+Ransomware-e-Keylogger/
+├── README.md
+├── .gitignore
+├── ransomware/
+│   ├── __init__.py
+│   ├── encrypt.py                 # inventário de amostras; não cifra
+│   ├── decrypt.py                 # confirma que as amostras seguem intactas
+│   └── arquivos_teste/
+│       ├── amostra_1.txt
+│       └── amostra_2.txt
+├── keylogger/
+│   ├── __init__.py
+│   ├── keylogger.py               # cria log fixo; não captura teclado
+│   └── email_sender.py            # salva rascunho local; não envia e-mail
+└── tests/
+    └── test_simulacoes.py
+```
+
+## Requisitos
+
+Python 3.10+; somente biblioteca padrão. Não é necessário instalar `cryptography`, `pynput` ou configurar credenciais de e-mail.
+
+## Executar as demonstrações
+
+Na raiz do repositório:
+
+```bash
+python3 ransomware/encrypt.py
+python3 ransomware/decrypt.py
+python3 keylogger/keylogger.py
+python3 keylogger/email_sender.py
+```
+
+Resultados gerados localmente:
+
+- `ransomware/relatorio_simulacao.json`: lista as amostras observadas e registra que não foram modificadas;
+- `keylogger/keylog_demo.txt`: texto demonstrativo fixo, sem teclas capturadas;
+- `keylogger/email_demo.eml`: rascunho local, marcado como não enviado.
+
+Os artefatos são ignorados pelo Git. Os arquivos originais em `ransomware/arquivos_teste/` não são alterados por nenhum script.
+
+## Testes
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+Os testes usam diretórios temporários e verificam a preservação das amostras e a natureza local das simulações.
+
+## Reflexão sobre defesa e prevenção
+
+### Ransomware
+
+- Manter backups offline, versionados e testados;
+- Aplicar atualizações e limitar permissões de escrita;
+- Usar proteção de endpoint e alertas para alterações incomuns em massa;
+- Segmentar redes e manter um plano de resposta a incidentes;
+- Não executar anexos ou comandos de origem desconhecida.
+
+### Keyloggers e captura de dados
+
+- Instalar software apenas de fontes confiáveis e manter proteção de endpoint ativa;
+- Revisar permissões e processos com comportamento inesperado;
+- Usar autenticação multifator e gerenciadores de senhas;
+- Restringir conexões de saída e monitorar tráfego anômalo;
+- Utilizar ambientes isolados ao analisar amostras suspeitas.
+
+## Limites desta entrega
+
+O enunciado da DIO aceita implementação ou documentação dos estudos. Esta entrega demonstra o fluxo com artefatos inofensivos, mas não implementa captura de teclado, furtividade, exfiltração por e-mail nem criptografia de arquivos. As simulações foram desenhadas para não coletar informações pessoais, alterar dados do usuário ou comunicar-se com serviços externos.
+
+## Licença e uso
+
+Material educacional. Não use amostras maliciosas fora de ambientes autorizados. O conteúdo deste repositório não implementa malware funcional.
+>>>>>>> 47ab743 (Initial commit: simulação educacional de ransomware e keylogger)
