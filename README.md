@@ -55,8 +55,6 @@ Ransomware-e-Keylogger/
 │   ├── keylogger.py        # Captura de teclas em arquivo .txt
 │   └── email_sender.py     # Envio automático do log por e-mail
 │
-├── images/                  # Capturas de tela dos testes (opcional)
-│
 └── README.md
 ```
 
